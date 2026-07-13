@@ -1,5 +1,4 @@
 const SESSION_COOKIE_NAME = "session";
-const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 180; // ~180 days
 
 function toHex(buffer: ArrayBuffer): string {
   return Array.from(new Uint8Array(buffer))
@@ -46,4 +45,4 @@ export async function isValidSessionToken(
   return diff === 0;
 }
 
-export { SESSION_COOKIE_NAME, SESSION_MAX_AGE_SECONDS };
+export { SESSION_COOKIE_NAME };

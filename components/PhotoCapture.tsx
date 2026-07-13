@@ -1,14 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import PortionSelector, { PortionSize } from "@/components/PortionSelector";
 import { resizeImageToBase64 } from "@/lib/image";
 import { NutritionEstimate } from "@/lib/anthropic";
 
 type Props = {
   onEstimated: (args: {
     draft: NutritionEstimate;
-    portionSize: PortionSize;
     imageBase64: string;
     mediaType: string;
   }) => void;
@@ -16,7 +14,6 @@ type Props = {
 
 export default function PhotoCapture({ onEstimated }: Props) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [portionSize, setPortionSize] = useState<PortionSize>("medium");
   const [resized, setResized] = useState<{ base64: string; mediaType: string } | null>(
     null
   );
@@ -43,7 +40,6 @@ export default function PhotoCapture({ onEstimated }: Props) {
         body: JSON.stringify({
           image_base64: resized.base64,
           media_type: resized.mediaType,
-          portion_size: portionSize,
         }),
       });
       const json = await res.json();
@@ -53,7 +49,6 @@ export default function PhotoCapture({ onEstimated }: Props) {
       }
       onEstimated({
         draft: json.estimate,
-        portionSize,
         imageBase64: resized.base64,
         mediaType: resized.mediaType,
       });
@@ -89,8 +84,6 @@ export default function PhotoCapture({ onEstimated }: Props) {
 
       {previewUrl && (
         <>
-          <p className="text-xs text-neutral-500">Portion size</p>
-          <PortionSelector value={portionSize} onChange={setPortionSize} />
           {error && <p className="text-sm text-red-500">{error}</p>}
           <button
             onClick={handleAnalyze}

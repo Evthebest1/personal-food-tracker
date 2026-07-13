@@ -177,7 +177,7 @@ export default function HomePage() {
           {entries.length > 0 && (
             <div className="mt-8">
               <Link
-                href={`/api/trading-card/${today}`}
+                href={`/api/trading-card/${today}?force=1`}
                 target="_blank"
                 className="font-display block w-full rounded-full bg-lavender py-3 text-center font-semibold text-white transition-transform active:scale-95"
               >

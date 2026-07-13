@@ -8,11 +8,11 @@ import {
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const { image_base64, media_type, portion_size } = body;
+  const { image_base64, media_type } = body;
 
-  if (!image_base64 || !media_type || !portion_size) {
+  if (!image_base64 || !media_type) {
     return NextResponse.json(
-      { error: "Missing image_base64, media_type, or portion_size" },
+      { error: "Missing image_base64 or media_type" },
       { status: 400 }
     );
   }
@@ -39,10 +39,9 @@ export async function POST(request: NextRequest) {
             {
               type: "text",
               text:
-                `Portion size selected by the user: ${portion_size} (small/medium/large). ` +
-                `Scale your calorie and macro estimate to reflect this portion relative to a ` +
-                `typical single serving. Estimate calories, protein, carbs, fat, and give a ` +
-                `short description of the meal.`,
+                `Estimate the portion size directly from the photo (use plates, utensils, ` +
+                `hands, or other objects in frame for scale). Estimate calories, protein, ` +
+                `carbs, fat, and give a short description of the meal.`,
             },
           ],
         },

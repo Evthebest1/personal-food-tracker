@@ -3,12 +3,10 @@
 import { useState } from "react";
 import { localDateString } from "@/lib/date";
 import { NutritionEstimate } from "@/lib/anthropic";
-import { PortionSize } from "@/components/PortionSelector";
 
 type Props = {
   draft: NutritionEstimate;
   source: "photo" | "voice" | "text";
-  portionSize?: PortionSize;
   imageBase64?: string;
   mediaType?: string;
   onSaved: () => void;
@@ -18,7 +16,6 @@ type Props = {
 export default function EstimateConfirmSheet({
   draft,
   source,
-  portionSize,
   imageBase64,
   mediaType,
   onSaved,
@@ -47,7 +44,7 @@ export default function EstimateConfirmSheet({
         entry_date: localDateString(),
         source,
         description,
-        portion_size: portionSize ?? null,
+        portion_size: null,
         calories: Number(calories),
         protein_g: Number(protein),
         carbs_g: Number(carbs),
@@ -64,7 +61,7 @@ export default function EstimateConfirmSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center">
-      <div className="w-full max-w-md rounded-t-[2rem] bg-white p-5 sm:rounded-[2rem]">
+      <div className="flex max-h-[85dvh] w-full max-w-md flex-col rounded-t-[2rem] bg-white p-5 sm:rounded-[2rem]">
         <h2 className="font-display mb-1 text-center text-base font-semibold text-neutral-700">
           Review before saving
         </h2>
@@ -72,7 +69,7 @@ export default function EstimateConfirmSheet({
           Claude&apos;s estimate — adjust anything that looks off
         </p>
 
-        <div className="space-y-3">
+        <div className="min-h-0 space-y-3 overflow-y-auto">
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}

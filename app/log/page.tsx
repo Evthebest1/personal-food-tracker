@@ -6,13 +6,11 @@ import { localDateString } from "@/lib/date";
 import PhotoCapture from "@/components/PhotoCapture";
 import ManualTextEntry from "@/components/ManualTextEntry";
 import EstimateConfirmSheet from "@/components/EstimateConfirmSheet";
-import { PortionSize } from "@/components/PortionSelector";
 import { NutritionEstimate } from "@/lib/anthropic";
 
 type PendingEstimate = {
   draft: NutritionEstimate;
   source: "photo" | "voice" | "text";
-  portionSize?: PortionSize;
   imageBase64?: string;
   mediaType?: string;
 };
@@ -69,8 +67,8 @@ export default function LogPage() {
 
       <div className="mb-6">
         <PhotoCapture
-          onEstimated={({ draft, portionSize, imageBase64, mediaType }) =>
-            setPending({ draft, source: "photo", portionSize, imageBase64, mediaType })
+          onEstimated={({ draft, imageBase64, mediaType }) =>
+            setPending({ draft, source: "photo", imageBase64, mediaType })
           }
         />
       </div>
@@ -116,7 +114,6 @@ export default function LogPage() {
         <EstimateConfirmSheet
           draft={pending.draft}
           source={pending.source}
-          portionSize={pending.portionSize}
           imageBase64={pending.imageBase64}
           mediaType={pending.mediaType}
           onSaved={() => {

@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  SESSION_COOKIE_NAME,
-  SESSION_MAX_AGE_SECONDS,
-  createSessionToken,
-} from "@/lib/auth";
+import { SESSION_COOKIE_NAME, createSessionToken } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
   const { password } = await request.json();
@@ -17,7 +13,6 @@ export async function POST(request: NextRequest) {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
-    maxAge: SESSION_MAX_AGE_SECONDS,
     path: "/",
   });
   return response;
