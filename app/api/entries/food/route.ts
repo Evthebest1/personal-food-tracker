@@ -30,6 +30,8 @@ export async function POST(request: NextRequest) {
     fat_g,
     ai_raw_response,
     was_edited,
+    image_base64,
+    media_type,
   } = body;
 
   if (
@@ -45,6 +47,21 @@ export async function POST(request: NextRequest) {
   }
 
   const supabase = supabaseServer();
+
+  let photo_storage_path: string | null = null;
+  if (image_base64 && media_type) {
+    const ext = media_type === "image/png" ? "png" : "jpg";
+    const path = `${entry_date}/${crypto.randomUUID()}.${ext}`;
+    const buffer = Buffer.from(image_base64, "base64");
+    const { error: uploadError } = await supabase.storage
+      .from("meal-photos")
+      .upload(path, buffer, { contentType: media_type, upsert: false });
+    if (uploadError) {
+      return NextResponse.json({ error: uploadError.message }, { status: 500 });
+    }
+    photo_storage_path = path;
+  }
+
   const { data, error } = await supabase
     .from("food_entries")
     .insert({
@@ -52,6 +69,7 @@ export async function POST(request: NextRequest) {
       source,
       description,
       portion_size: portion_size ?? null,
+      photo_storage_path,
       calories,
       protein_g,
       carbs_g,

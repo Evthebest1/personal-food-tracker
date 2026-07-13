@@ -1,0 +1,55 @@
+import { NextRequest, NextResponse } from "next/server";
+import {
+  anthropic,
+  ESTIMATION_MODEL,
+  NUTRITION_SCHEMA,
+  NutritionEstimate,
+} from "@/lib/anthropic";
+
+export async function POST(request: NextRequest) {
+  const body = await request.json();
+  const { description } = body;
+
+  if (!description || typeof description !== "string") {
+    return NextResponse.json({ error: "Missing description" }, { status: 400 });
+  }
+
+  try {
+    const response = await anthropic.messages.create({
+      model: ESTIMATION_MODEL,
+      max_tokens: 500,
+      output_config: {
+        format: { type: "json_schema", schema: NUTRITION_SCHEMA },
+      },
+      messages: [
+        {
+          role: "user",
+          content:
+            `Estimate calories, protein, carbs, and fat for this meal description: ` +
+            `"${description}". Give a short description of the meal in your response.`,
+        },
+      ],
+    });
+
+    if (response.stop_reason === "refusal") {
+      return NextResponse.json(
+        { error: "Claude couldn't estimate this — try rephrasing." },
+        { status: 422 }
+      );
+    }
+
+    const textBlock = response.content.find((b) => b.type === "text");
+    if (!textBlock || textBlock.type !== "text") {
+      return NextResponse.json({ error: "No estimate returned" }, { status: 500 });
+    }
+
+    const estimate: NutritionEstimate = JSON.parse(textBlock.text);
+    return NextResponse.json({ estimate, raw: estimate });
+  } catch (err) {
+    console.error("Text estimation failed:", err);
+    return NextResponse.json(
+      { error: "Estimation failed — try entering the numbers manually." },
+      { status: 500 }
+    );
+  }
+}

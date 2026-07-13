@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProgressRing from "@/components/ProgressRing";
+import EntryPhoto from "@/components/EntryPhoto";
 import { localDateString, formatDisplayDate } from "@/lib/date";
 import { FoodEntry, ExerciseEntry, DailyTargets, sumTotals } from "@/lib/types";
 
@@ -115,9 +116,12 @@ export default function HomePage() {
                 {entries.map((e) => (
                   <li
                     key={e.id}
-                    className="flex items-center justify-between rounded-2xl bg-white p-4"
+                    className="flex items-center gap-3 rounded-2xl bg-white p-4"
                   >
-                    <div>
+                    {e.photo_storage_path && (
+                      <EntryPhoto path={e.photo_storage_path} />
+                    )}
+                    <div className="flex-1">
                       <p className="font-medium text-neutral-800">
                         {e.description}
                       </p>

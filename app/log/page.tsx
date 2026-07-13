@@ -3,48 +3,35 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { localDateString } from "@/lib/date";
+import PhotoCapture from "@/components/PhotoCapture";
+import ManualTextEntry from "@/components/ManualTextEntry";
+import EstimateConfirmSheet from "@/components/EstimateConfirmSheet";
+import { PortionSize } from "@/components/PortionSelector";
+import { NutritionEstimate } from "@/lib/anthropic";
+
+type PendingEstimate = {
+  draft: NutritionEstimate;
+  source: "photo" | "voice" | "text";
+  portionSize?: PortionSize;
+  imageBase64?: string;
+  mediaType?: string;
+};
 
 export default function LogPage() {
   const router = useRouter();
   const today = localDateString();
 
-  const [description, setDescription] = useState("");
-  const [calories, setCalories] = useState("");
-  const [protein, setProtein] = useState("");
-  const [carbs, setCarbs] = useState("");
-  const [fat, setFat] = useState("");
-  const [savingFood, setSavingFood] = useState(false);
-  const [foodSaved, setFoodSaved] = useState(false);
+  const [pending, setPending] = useState<PendingEstimate | null>(null);
+  const [savedFlash, setSavedFlash] = useState(false);
 
   const [exerciseDescription, setExerciseDescription] = useState("");
   const [duration, setDuration] = useState("");
   const [savingExercise, setSavingExercise] = useState(false);
   const [exerciseSaved, setExerciseSaved] = useState(false);
 
-  async function handleSaveFood(e: React.FormEvent) {
-    e.preventDefault();
-    setSavingFood(true);
-    await fetch("/api/entries/food", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        entry_date: today,
-        source: "manual",
-        description,
-        calories: Number(calories),
-        protein_g: Number(protein) || 0,
-        carbs_g: Number(carbs) || 0,
-        fat_g: Number(fat) || 0,
-      }),
-    });
-    setSavingFood(false);
-    setFoodSaved(true);
-    setDescription("");
-    setCalories("");
-    setProtein("");
-    setCarbs("");
-    setFat("");
-    setTimeout(() => setFoodSaved(false), 2000);
+  function flashSaved() {
+    setSavedFlash(true);
+    setTimeout(() => setSavedFlash(false), 1800);
     router.refresh();
   }
 
@@ -74,62 +61,26 @@ export default function LogPage() {
         Log
       </h1>
 
-      <p className="mb-4 rounded-2xl bg-amber-50 p-3 text-center text-xs text-amber-700">
-        Photo and voice logging are coming soon — for now, log meals with exact
-        numbers below.
-      </p>
+      {savedFlash && (
+        <p className="mb-4 rounded-2xl bg-green-50 p-3 text-center text-sm text-green-700">
+          Saved ✓ — check the Home tab
+        </p>
+      )}
 
-      <form
-        onSubmit={handleSaveFood}
-        className="mb-6 space-y-3 rounded-3xl bg-white p-5"
-      >
-        <h2 className="font-medium text-neutral-700">Log a meal</h2>
-        <input
-          required
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          placeholder="What did you eat?"
-          className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+      <div className="mb-6">
+        <PhotoCapture
+          onEstimated={({ draft, portionSize, imageBase64, mediaType }) =>
+            setPending({ draft, source: "photo", portionSize, imageBase64, mediaType })
+          }
         />
-        <div className="grid grid-cols-4 gap-2">
-          <input
-            required
-            type="number"
-            value={calories}
-            onChange={(e) => setCalories(e.target.value)}
-            placeholder="Cal"
-            className="rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
-          />
-          <input
-            type="number"
-            value={protein}
-            onChange={(e) => setProtein(e.target.value)}
-            placeholder="Protein"
-            className="rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
-          />
-          <input
-            type="number"
-            value={carbs}
-            onChange={(e) => setCarbs(e.target.value)}
-            placeholder="Carbs"
-            className="rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
-          />
-          <input
-            type="number"
-            value={fat}
-            onChange={(e) => setFat(e.target.value)}
-            placeholder="Fat"
-            className="rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
-          />
-        </div>
-        <button
-          type="submit"
-          disabled={savingFood}
-          className="w-full rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
-        >
-          {savingFood ? "Saving…" : foodSaved ? "Saved ✓" : "Save meal"}
-        </button>
-      </form>
+      </div>
+
+      <div className="mb-6">
+        <ManualTextEntry
+          onEstimated={(draft) => setPending({ draft, source: "text" })}
+          onSavedDirect={flashSaved}
+        />
+      </div>
 
       <form
         onSubmit={handleSaveExercise}
@@ -158,6 +109,21 @@ export default function LogPage() {
           {savingExercise ? "Saving…" : exerciseSaved ? "Saved ✓" : "Save activity"}
         </button>
       </form>
+
+      {pending && (
+        <EstimateConfirmSheet
+          draft={pending.draft}
+          source={pending.source}
+          portionSize={pending.portionSize}
+          imageBase64={pending.imageBase64}
+          mediaType={pending.mediaType}
+          onSaved={() => {
+            setPending(null);
+            flashSaved();
+          }}
+          onCancel={() => setPending(null)}
+        />
+      )}
     </main>
   );
 }
