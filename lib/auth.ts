@@ -25,7 +25,7 @@ async function hmacHex(secret: string, message: string): Promise<string> {
 export async function createSessionToken(): Promise<string> {
   const secret = process.env.APP_SESSION_SECRET;
   if (!secret) throw new Error("Missing APP_SESSION_SECRET env var");
-  return hmacHex(secret, "authenticated");
+  return hmacHex(secret, "authenticated:v2");
 }
 
 export async function isValidSessionToken(
@@ -34,7 +34,7 @@ export async function isValidSessionToken(
   const secret = process.env.APP_SESSION_SECRET;
   if (!secret || !token) return false;
 
-  const expected = await hmacHex(secret, "authenticated");
+  const expected = await hmacHex(secret, "authenticated:v2");
   if (expected.length !== token.length) return false;
 
   // Constant-time comparison (Web Crypto has no timingSafeEqual equivalent).

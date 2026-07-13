@@ -7,26 +7,11 @@ import { formatDisplayDate } from "@/lib/date";
 export const runtime = "nodejs";
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ date: string }> }
 ) {
   const { date } = await params;
-  const force = request.nextUrl.searchParams.get("force") === "1";
   const supabase = supabaseServer();
-
-  if (!force) {
-    const { data: cached } = await supabase
-      .from("trading_cards")
-      .select("image_storage_path")
-      .eq("entry_date", date)
-      .single();
-    if (cached) {
-      const { data } = supabase.storage
-        .from("trading-cards")
-        .getPublicUrl(cached.image_storage_path);
-      return NextResponse.redirect(data.publicUrl);
-    }
-  }
 
   const { data: entries } = await supabase
     .from("food_entries")

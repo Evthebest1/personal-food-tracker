@@ -43,7 +43,8 @@ export default function RootLayout({
         <BottomNav />
         <script
           dangerouslySetInnerHTML={{
-            __html: `if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');`,
+            __html: `if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+addEventListener('pagehide', () => { fetch('/api/logout', { method: 'POST', keepalive: true }); });`,
           }}
         />
       </body>
