@@ -28,7 +28,7 @@ export default function HistoryPage() {
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 pt-8">
-      <h1 className="mb-6 text-center text-lg font-medium text-neutral-500">
+      <h1 className="font-display mb-6 text-center text-xl font-semibold text-neutral-700">
         History
       </h1>
 
@@ -44,17 +44,17 @@ export default function HistoryPage() {
             <li key={day.entry_date}>
               <Link
                 href={`/history/${day.entry_date}`}
-                className="flex items-center justify-between rounded-2xl bg-white p-4"
+                className="flex items-center justify-between rounded-2xl bg-white p-4 transition-colors active:bg-coral-soft"
               >
                 <div>
-                  <p className="font-medium text-neutral-800">
+                  <p className="font-display font-semibold text-neutral-800">
                     {formatDisplayDate(day.entry_date)}
                   </p>
                   <p className="text-xs text-neutral-400">
                     {day.entry_count} {day.entry_count === 1 ? "meal" : "meals"}
                   </p>
                 </div>
-                <p className="font-semibold text-neutral-700">
+                <p className="font-display font-semibold text-coral">
                   {Math.round(day.totals.calories)} cal
                 </p>
               </Link>

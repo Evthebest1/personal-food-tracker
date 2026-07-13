@@ -21,8 +21,9 @@ export const config = {
      * Match all paths except:
      * - /login (the login page itself)
      * - /api/login (the login submit endpoint)
-     * - Next.js internals and static assets
+     * - Next.js internals, PWA manifest/icons, and service worker — these
+     *   must be fetchable unauthenticated (browsers/OS request them directly)
      */
-    "/((?!login|api/login|_next/static|_next/image|favicon.ico|manifest.json|icons).*)",
+    "/((?!login|api/login|_next/static|_next/image|favicon.ico|manifest.webmanifest|icon|apple-icon|sw.js).*)",
   ],
 };

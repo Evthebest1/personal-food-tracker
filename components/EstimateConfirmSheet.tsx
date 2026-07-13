@@ -64,8 +64,8 @@ export default function EstimateConfirmSheet({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center">
-      <div className="w-full max-w-md rounded-t-3xl bg-white p-5 sm:rounded-3xl">
-        <h2 className="mb-1 text-center text-sm font-medium text-neutral-400">
+      <div className="w-full max-w-md rounded-t-[2rem] bg-white p-5 sm:rounded-[2rem]">
+        <h2 className="font-display mb-1 text-center text-base font-semibold text-neutral-700">
           Review before saving
         </h2>
         <p className="mb-4 text-center text-xs text-neutral-400">
@@ -76,7 +76,7 @@ export default function EstimateConfirmSheet({
           <input
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+            className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
           />
           <div className="grid grid-cols-2 gap-2">
             <label className="text-xs text-neutral-500">
@@ -85,7 +85,7 @@ export default function EstimateConfirmSheet({
                 type="number"
                 value={calories}
                 onChange={(e) => setCalories(e.target.value)}
-                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
+                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-coral"
               />
             </label>
             <label className="text-xs text-neutral-500">
@@ -94,7 +94,7 @@ export default function EstimateConfirmSheet({
                 type="number"
                 value={protein}
                 onChange={(e) => setProtein(e.target.value)}
-                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
+                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-coral"
               />
             </label>
             <label className="text-xs text-neutral-500">
@@ -103,7 +103,7 @@ export default function EstimateConfirmSheet({
                 type="number"
                 value={carbs}
                 onChange={(e) => setCarbs(e.target.value)}
-                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
+                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-coral"
               />
             </label>
             <label className="text-xs text-neutral-500">
@@ -112,7 +112,7 @@ export default function EstimateConfirmSheet({
                 type="number"
                 value={fat}
                 onChange={(e) => setFat(e.target.value)}
-                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-neutral-400"
+                className="mt-1 w-full rounded-2xl border border-neutral-200 px-3 py-2.5 outline-none focus:border-coral"
               />
             </label>
           </div>
@@ -122,14 +122,14 @@ export default function EstimateConfirmSheet({
           <button
             onClick={handleSave}
             disabled={saving}
-            className="flex-1 rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
+            className="font-display flex-1 rounded-full bg-coral py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
           >
             {saving ? "Saving…" : "Save"}
           </button>
           <button
             onClick={onCancel}
             disabled={saving}
-            className="flex-1 rounded-2xl bg-neutral-100 py-3 font-medium text-neutral-600"
+            className="font-display flex-1 rounded-full bg-neutral-100 py-3 font-semibold text-neutral-600"
           >
             Discard
           </button>

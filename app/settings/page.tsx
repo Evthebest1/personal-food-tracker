@@ -50,13 +50,13 @@ export default function SettingsPage() {
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 pt-8">
-      <h1 className="mb-6 text-center text-lg font-medium text-neutral-500">
+      <h1 className="font-display mb-6 text-center text-xl font-semibold text-neutral-700">
         Daily targets
       </h1>
       {loading ? (
         <p className="text-center text-neutral-400">Loading…</p>
       ) : (
-        <form onSubmit={handleSave} className="space-y-3 rounded-3xl bg-white p-5">
+        <form onSubmit={handleSave} className="space-y-3 rounded-[2rem] bg-white p-5">
           <label className="block text-sm text-neutral-500">
             Calories
             <input
@@ -64,7 +64,7 @@ export default function SettingsPage() {
               type="number"
               value={calories}
               onChange={(e) => setCalories(e.target.value)}
-              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
             />
           </label>
           <label className="block text-sm text-neutral-500">
@@ -74,7 +74,7 @@ export default function SettingsPage() {
               type="number"
               value={protein}
               onChange={(e) => setProtein(e.target.value)}
-              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
             />
           </label>
           <label className="block text-sm text-neutral-500">
@@ -84,7 +84,7 @@ export default function SettingsPage() {
               type="number"
               value={carbs}
               onChange={(e) => setCarbs(e.target.value)}
-              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
             />
           </label>
           <label className="block text-sm text-neutral-500">
@@ -94,13 +94,13 @@ export default function SettingsPage() {
               type="number"
               value={fat}
               onChange={(e) => setFat(e.target.value)}
-              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+              className="mt-1 w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
             />
           </label>
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
+            className="font-display w-full rounded-full bg-coral py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
           >
             {saving ? "Saving…" : saved ? "Saved ✓" : "Save targets"}
           </button>

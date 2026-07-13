@@ -63,8 +63,8 @@ export default function PhotoCapture({ onEstimated }: Props) {
   }
 
   return (
-    <div className="space-y-3 rounded-3xl bg-white p-5">
-      <h2 className="font-medium text-neutral-700">Photo</h2>
+    <div className="space-y-3 rounded-[2rem] bg-white p-5">
+      <h2 className="font-display font-semibold text-neutral-700">Photo</h2>
 
       {previewUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -74,8 +74,9 @@ export default function PhotoCapture({ onEstimated }: Props) {
           className="h-48 w-full rounded-2xl object-cover"
         />
       ) : (
-        <label className="flex h-48 w-full cursor-pointer flex-col items-center justify-center rounded-2xl bg-neutral-50 text-neutral-400">
-          <span className="text-sm">Tap to take or choose a photo</span>
+        <label className="flex h-48 w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl bg-coral-soft text-coral">
+          <span aria-hidden className="text-3xl">📷</span>
+          <span className="text-sm font-medium">Tap to take or choose a photo</span>
           <input
             type="file"
             accept="image/*"
@@ -94,7 +95,7 @@ export default function PhotoCapture({ onEstimated }: Props) {
           <button
             onClick={handleAnalyze}
             disabled={!resized || analyzing}
-            className="w-full rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
+            className="font-display w-full rounded-full bg-coral py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
           >
             {analyzing ? "Analyzing…" : "Estimate macros"}
           </button>

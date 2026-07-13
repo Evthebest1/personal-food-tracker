@@ -22,9 +22,9 @@ export default function PortionSelector({
           key={opt.value}
           type="button"
           onClick={() => onChange(opt.value)}
-          className={`flex-1 rounded-2xl py-2.5 text-sm font-medium transition-colors ${
+          className={`flex-1 rounded-full py-2.5 text-sm font-medium transition-all ${
             value === opt.value
-              ? "bg-neutral-800 text-white"
+              ? "bg-coral text-white"
               : "bg-neutral-100 text-neutral-600"
           }`}
         >

@@ -75,7 +75,7 @@ export default function DayDetailPage({
         <Link href="/history" className="text-sm text-neutral-400">
           ← Back
         </Link>
-        <h1 className="text-lg font-medium text-neutral-700">
+        <h1 className="font-display text-lg font-semibold text-neutral-700">
           {formatDisplayDate(date)}
         </h1>
         <span className="w-10" />
@@ -92,7 +92,6 @@ export default function DayDetailPage({
               size={160}
               strokeWidth={14}
               color="#FF6B4A"
-              centerText={`${Math.round(totals.calories)}`}
               label={`of ${targets.calories} cal`}
             />
             <div className="flex justify-center gap-5">
@@ -102,7 +101,7 @@ export default function DayDetailPage({
                 size={80}
                 strokeWidth={8}
                 color="#3AB6A6"
-                centerText={`${Math.round(totals.protein_g)}g`}
+                unit="g"
                 label="protein"
               />
               <ProgressRing
@@ -111,7 +110,7 @@ export default function DayDetailPage({
                 size={80}
                 strokeWidth={8}
                 color="#FFB84D"
-                centerText={`${Math.round(totals.carbs_g)}g`}
+                unit="g"
                 label="carbs"
               />
               <ProgressRing
@@ -120,7 +119,7 @@ export default function DayDetailPage({
                 size={80}
                 strokeWidth={8}
                 color="#8C7AE6"
-                centerText={`${Math.round(totals.fat_g)}g`}
+                unit="g"
                 label="fat"
               />
             </div>
@@ -215,7 +214,7 @@ export default function DayDetailPage({
             <Link
               href={`/api/trading-card/${date}`}
               target="_blank"
-              className="block w-full rounded-2xl bg-neutral-800 py-3 text-center font-medium text-white"
+              className="font-display block w-full rounded-full bg-lavender py-3 text-center font-semibold text-white transition-transform active:scale-95"
             >
               Generate trading card
             </Link>

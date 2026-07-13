@@ -57,12 +57,12 @@ export default function LogPage() {
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 pt-8">
-      <h1 className="mb-6 text-center text-lg font-medium text-neutral-500">
+      <h1 className="font-display mb-6 text-center text-xl font-semibold text-neutral-700">
         Log
       </h1>
 
       {savedFlash && (
-        <p className="mb-4 rounded-2xl bg-green-50 p-3 text-center text-sm text-green-700">
+        <p className="animate-count-up mb-4 rounded-2xl bg-teal-soft p-3 text-center text-sm font-medium text-teal">
           Saved ✓ — check the Home tab
         </p>
       )}
@@ -84,27 +84,29 @@ export default function LogPage() {
 
       <form
         onSubmit={handleSaveExercise}
-        className="space-y-3 rounded-3xl bg-white p-5"
+        className="space-y-3 rounded-[2rem] bg-white p-5"
       >
-        <h2 className="font-medium text-neutral-700">Log activity</h2>
+        <h2 className="font-display font-semibold text-neutral-700">
+          Log activity
+        </h2>
         <input
           required
           value={exerciseDescription}
           onChange={(e) => setExerciseDescription(e.target.value)}
           placeholder="e.g. Ran 30 min, gym session"
-          className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+          className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
         />
         <input
           type="number"
           value={duration}
           onChange={(e) => setDuration(e.target.value)}
           placeholder="Duration (minutes, optional)"
-          className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+          className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
         />
         <button
           type="submit"
           disabled={savingExercise}
-          className="w-full rounded-2xl bg-neutral-200 py-3 font-medium text-neutral-700 disabled:opacity-40"
+          className="font-display w-full rounded-full bg-neutral-800 py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
         >
           {savingExercise ? "Saving…" : exerciseSaved ? "Saved ✓" : "Save activity"}
         </button>

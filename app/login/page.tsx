@@ -32,12 +32,12 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-neutral-50 px-6">
+    <main className="flex min-h-dvh items-center justify-center bg-[radial-gradient(circle_at_top,var(--color-coral-soft),var(--background)_60%)] px-6">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-sm"
+        className="w-full max-w-sm rounded-[2rem] bg-white p-8 shadow-sm"
       >
-        <h1 className="mb-6 text-center text-2xl font-semibold text-neutral-800">
+        <h1 className="font-display mb-6 text-center text-3xl font-semibold text-coral">
           Food Tracker
         </h1>
         <input
@@ -46,7 +46,7 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="w-full rounded-2xl border border-neutral-200 px-4 py-3 text-center text-lg outline-none focus:border-neutral-400"
+          className="w-full rounded-full border border-neutral-200 px-4 py-3 text-center text-lg outline-none focus:border-coral"
         />
         {error && (
           <p className="mt-3 text-center text-sm text-red-500">{error}</p>
@@ -54,7 +54,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading || password.length === 0}
-          className="mt-4 w-full rounded-2xl bg-neutral-800 py-3 text-lg font-medium text-white disabled:opacity-40"
+          className="font-display mt-4 w-full rounded-full bg-coral py-3 text-lg font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
         >
           {loading ? "Checking…" : "Enter"}
         </button>

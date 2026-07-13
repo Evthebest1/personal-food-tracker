@@ -69,9 +69,11 @@ export default function ManualTextEntry({ onEstimated, onSavedDirect }: Props) {
   }
 
   return (
-    <div className="space-y-3 rounded-3xl bg-white p-5">
+    <div className="space-y-3 rounded-[2rem] bg-white p-5">
       <div className="flex items-center justify-between">
-        <h2 className="font-medium text-neutral-700">Describe or type it</h2>
+        <h2 className="font-display font-semibold text-neutral-700">
+          Describe or type it
+        </h2>
         <VoiceLogger
           onTranscript={(text) =>
             setDescription((prev) => (prev ? `${prev} ${text}` : text))
@@ -84,7 +86,7 @@ export default function ManualTextEntry({ onEstimated, onSavedDirect }: Props) {
         onChange={(e) => setDescription(e.target.value)}
         placeholder="e.g. Grilled chicken salad with olive oil dressing"
         rows={3}
-        className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-neutral-400"
+        className="w-full rounded-2xl border border-neutral-200 px-4 py-2.5 outline-none focus:border-coral"
       />
 
       <label className="flex items-center gap-2 text-xs text-neutral-500">
@@ -104,34 +106,34 @@ export default function ManualTextEntry({ onEstimated, onSavedDirect }: Props) {
               value={calories}
               onChange={(e) => setCalories(e.target.value)}
               placeholder="Cal"
-              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-neutral-400"
+              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-coral"
             />
             <input
               type="number"
               value={protein}
               onChange={(e) => setProtein(e.target.value)}
               placeholder="Protein"
-              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-neutral-400"
+              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-coral"
             />
             <input
               type="number"
               value={carbs}
               onChange={(e) => setCarbs(e.target.value)}
               placeholder="Carbs"
-              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-neutral-400"
+              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-coral"
             />
             <input
               type="number"
               value={fat}
               onChange={(e) => setFat(e.target.value)}
               placeholder="Fat"
-              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-neutral-400"
+              className="rounded-2xl border border-neutral-200 px-2 py-2.5 text-sm outline-none focus:border-coral"
             />
           </div>
           <button
             onClick={handleSaveDirect}
             disabled={saving || !description.trim() || !calories}
-            className="w-full rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
+            className="font-display w-full rounded-full bg-coral py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
           >
             {saving ? "Saving…" : "Save meal"}
           </button>
@@ -142,7 +144,7 @@ export default function ManualTextEntry({ onEstimated, onSavedDirect }: Props) {
           <button
             onClick={handleEstimate}
             disabled={estimating || !description.trim()}
-            className="w-full rounded-2xl bg-neutral-800 py-3 font-medium text-white disabled:opacity-40"
+            className="font-display w-full rounded-full bg-coral py-3 font-semibold text-white transition-transform active:scale-95 disabled:opacity-40"
           >
             {estimating ? "Estimating…" : "Estimate macros"}
           </button>

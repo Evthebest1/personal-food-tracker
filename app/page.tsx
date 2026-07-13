@@ -54,7 +54,7 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto w-full max-w-md flex-1 px-4 pt-8">
-      <h1 className="text-center text-lg font-medium text-neutral-500">
+      <h1 className="font-display text-center text-xl font-semibold text-neutral-700">
         {formatDisplayDate(today)}
       </h1>
 
@@ -69,7 +69,6 @@ export default function HomePage() {
               size={180}
               strokeWidth={16}
               color="#FF6B4A"
-              centerText={`${Math.round(totals.calories)}`}
               label={`of ${targets.calories} cal`}
             />
             <div className="flex justify-center gap-6">
@@ -79,7 +78,7 @@ export default function HomePage() {
                 size={90}
                 strokeWidth={9}
                 color="#3AB6A6"
-                centerText={`${Math.round(totals.protein_g)}g`}
+                unit="g"
                 label="protein"
               />
               <ProgressRing
@@ -88,7 +87,7 @@ export default function HomePage() {
                 size={90}
                 strokeWidth={9}
                 color="#FFB84D"
-                centerText={`${Math.round(totals.carbs_g)}g`}
+                unit="g"
                 label="carbs"
               />
               <ProgressRing
@@ -97,7 +96,7 @@ export default function HomePage() {
                 size={90}
                 strokeWidth={9}
                 color="#8C7AE6"
-                centerText={`${Math.round(totals.fat_g)}g`}
+                unit="g"
                 label="fat"
               />
             </div>

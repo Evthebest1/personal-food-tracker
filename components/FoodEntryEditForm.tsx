@@ -37,7 +37,7 @@ export default function FoodEntryEditForm({
       <input
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        className="w-full rounded-xl border border-neutral-200 px-3 py-2 outline-none focus:border-neutral-400"
+        className="w-full rounded-xl border border-neutral-200 px-3 py-2 outline-none focus:border-coral"
       />
       <div className="grid grid-cols-4 gap-2">
         <input
@@ -45,35 +45,35 @@ export default function FoodEntryEditForm({
           value={calories}
           onChange={(e) => setCalories(e.target.value)}
           placeholder="Cal"
-          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-neutral-400"
+          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-coral"
         />
         <input
           type="number"
           value={protein}
           onChange={(e) => setProtein(e.target.value)}
           placeholder="Protein"
-          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-neutral-400"
+          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-coral"
         />
         <input
           type="number"
           value={carbs}
           onChange={(e) => setCarbs(e.target.value)}
           placeholder="Carbs"
-          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-neutral-400"
+          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-coral"
         />
         <input
           type="number"
           value={fat}
           onChange={(e) => setFat(e.target.value)}
           placeholder="Fat"
-          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-neutral-400"
+          className="rounded-xl border border-neutral-200 px-2 py-2 text-sm outline-none focus:border-coral"
         />
       </div>
       <div className="flex gap-2">
         <button
           onClick={handleSave}
           disabled={saving}
-          className="flex-1 rounded-xl bg-neutral-800 py-2 text-sm font-medium text-white disabled:opacity-40"
+          className="flex-1 rounded-full bg-coral py-2 text-sm font-semibold text-white disabled:opacity-40"
         >
           {saving ? "Saving…" : "Save"}
         </button>
