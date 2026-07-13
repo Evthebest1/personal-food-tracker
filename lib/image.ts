@@ -1,13 +1,14 @@
 /**
  * Resizes an image file client-side (longest edge capped) and re-encodes as
- * JPEG before it's ever base64'd — the primary cost control for the vision
- * API call, since full-resolution photos cost meaningfully more in image
- * tokens than the accuracy gain is worth for a meal photo.
+ * JPEG before it's ever base64'd. 1568px is Anthropic's documented ceiling
+ * for full-detail vision processing — anything larger gets downscaled
+ * server-side anyway, so this is the largest size that still buys detail
+ * (portion edges, sauce/oil sheen) rather than just spending image tokens.
  */
 export async function resizeImageToBase64(
   file: File,
-  maxDimension = 1024,
-  quality = 0.8
+  maxDimension = 1568,
+  quality = 0.9
 ): Promise<{ base64: string; mediaType: string }> {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));

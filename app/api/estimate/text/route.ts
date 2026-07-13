@@ -3,7 +3,7 @@ import {
   anthropic,
   ESTIMATION_MODEL,
   NUTRITION_SCHEMA,
-  NutritionEstimate,
+  parseNutritionEstimate,
 } from "@/lib/anthropic";
 
 export async function POST(request: NextRequest) {
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
   try {
     const response = await anthropic.messages.create({
       model: ESTIMATION_MODEL,
-      max_tokens: 500,
+      max_tokens: 1024,
       output_config: {
         format: { type: "json_schema", schema: NUTRITION_SCHEMA },
       },
@@ -26,7 +26,10 @@ export async function POST(request: NextRequest) {
           role: "user",
           content:
             `Estimate calories, protein, carbs, and fat for this meal description: ` +
-            `"${description}". Give a short description of the meal in your response.`,
+            `"${description}". Before giving numbers, use the "reasoning" field to break ` +
+            `the meal into its components (including likely oil, sauce, or dressing implied ` +
+            `by the description), estimate a typical portion for each, and sum them. Then ` +
+            `give a short description of the meal in your response.`,
         },
       ],
     });
@@ -43,7 +46,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "No estimate returned" }, { status: 500 });
     }
 
-    const estimate: NutritionEstimate = JSON.parse(textBlock.text);
+    const estimate = parseNutritionEstimate(textBlock.text);
     return NextResponse.json({ estimate, raw: estimate });
   } catch (err) {
     console.error("Text estimation failed:", err);

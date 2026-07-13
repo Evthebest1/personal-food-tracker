@@ -3,7 +3,7 @@ import {
   anthropic,
   ESTIMATION_MODEL,
   NUTRITION_SCHEMA,
-  NutritionEstimate,
+  parseNutritionEstimate,
 } from "@/lib/anthropic";
 
 export async function POST(request: NextRequest) {
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
   try {
     const response = await anthropic.messages.create({
       model: ESTIMATION_MODEL,
-      max_tokens: 500,
+      max_tokens: 1024,
       output_config: {
         format: { type: "json_schema", schema: NUTRITION_SCHEMA },
       },
@@ -39,9 +39,19 @@ export async function POST(request: NextRequest) {
             {
               type: "text",
               text:
-                `Estimate the portion size directly from the photo (use plates, utensils, ` +
-                `hands, or other objects in frame for scale). Estimate calories, protein, ` +
-                `carbs, fat, and give a short description of the meal.`,
+                `You are estimating nutrition from a photo of a meal. Before giving numbers, ` +
+                `use the "reasoning" field to think it through:\n` +
+                `1. Identify every distinct food/drink item visible, including sauces, dressings, ` +
+                `oil, butter, or breading that add calories but aren't a distinct "item".\n` +
+                `2. Judge scale from reference objects in frame — a standard dinner plate is ` +
+                `~26-28cm, a fork ~19cm, a hand ~18cm palm — to size the plate/bowl and estimate ` +
+                `volume or weight per item.\n` +
+                `3. Account for cooking method (fried/sautéed food absorbs oil not visible as a ` +
+                `separate layer; grilled/steamed does not).\n` +
+                `4. Estimate calories and macros per item using typical nutrition data for that ` +
+                `food, then sum across items.\n` +
+                `Then fill "description" with a short summary of the meal, and give the total ` +
+                `calories, protein_g, carbs_g, and fat_g for everything visible in the photo.`,
             },
           ],
         },
@@ -60,7 +70,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "No estimate returned" }, { status: 500 });
     }
 
-    const estimate: NutritionEstimate = JSON.parse(textBlock.text);
+    const estimate = parseNutritionEstimate(textBlock.text);
     return NextResponse.json({ estimate, raw: estimate });
   } catch (err) {
     console.error("Photo estimation failed:", err);
