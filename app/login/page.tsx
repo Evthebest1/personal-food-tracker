@@ -20,10 +20,11 @@ export default function LoginPage() {
       body: JSON.stringify({ password }),
     });
 
+    const json = await res.json();
     setLoading(false);
 
     if (!res.ok) {
-      setError("Incorrect password. Try again.");
+      setError(json.error ?? "Incorrect password. Try again.");
       return;
     }
 
