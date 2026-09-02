@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   anthropic,
+  AI_ENABLED,
+  AI_OFF_MESSAGE,
   ESTIMATION_MODEL,
   NUTRITION_SCHEMA,
   parseNutritionEstimate,
@@ -17,8 +19,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!AI_ENABLED) {
+    return NextResponse.json({ error: AI_OFF_MESSAGE }, { status: 503 });
+  }
+
   try {
-    const response = await anthropic.messages.create({
+    const response = await anthropic().messages.create({
       model: ESTIMATION_MODEL,
       max_tokens: 1024,
       output_config: {

@@ -1,6 +1,21 @@
 import Anthropic from "@anthropic-ai/sdk";
 
-export const anthropic = new Anthropic();
+// Master off switch for anything that spends Anthropic API tokens.
+// Off unless AI_ENABLED is exactly "true", so an unset/missing env var costs nothing.
+export const AI_ENABLED = process.env.AI_ENABLED === "true";
+
+export const AI_OFF_MESSAGE =
+  "AI estimation is turned off. Set AI_ENABLED=true to re-enable it.";
+
+let client: Anthropic | undefined;
+
+// A function, not a bare instance, so the switch cannot be bypassed:
+// there is no way to obtain a client without passing this check.
+export function anthropic() {
+  if (!AI_ENABLED) throw new Error(AI_OFF_MESSAGE);
+  if (!client) client = new Anthropic();
+  return client;
+}
 
 export const ESTIMATION_MODEL = "claude-opus-4-8";
 
